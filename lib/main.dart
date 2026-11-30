@@ -15,6 +15,7 @@ class FastingTimerApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
+        title: 'Fasting Timer',
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
           useMaterial3: true,
