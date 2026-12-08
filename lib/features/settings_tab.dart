@@ -4,6 +4,7 @@ import '../core/config.dart';
 import '../core/store.dart';
 import '../core/strings.dart';
 
+import '../core/widgets/roidnet_settings_section.dart';
 class SettingsTab extends StatelessWidget {
   const SettingsTab(
       {super.key, required this.store, required this.s, required this.onChanged});
@@ -94,6 +95,8 @@ class SettingsTab extends StatelessWidget {
         },
         child: Text(s.t('erase')),
       ),
-    ]);
+          const SizedBox(height: 12),
+          RoidnetSettingsSection(skip: {}),
+        ]);
   }
 }
