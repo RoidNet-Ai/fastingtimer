@@ -83,4 +83,4 @@ String planDesc(S s, String id, int fastHours) => id == 'omad'
     ? s.t('plan_omad_desc')
     : s.f('plan_desc', {'f': fastHours, 'e': 24 - fastHours});
 
-List<String> get planIds => [...AppConfig.plans.map((p) => p.id), 'custom'];
+List<String> get planIds => [...AppValues.plans.map((p) => p.id), 'custom'];

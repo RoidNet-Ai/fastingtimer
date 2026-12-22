@@ -35,10 +35,10 @@ class SettingsTab extends StatelessWidget {
       Row(children: [
         IconButton(
           icon: const Icon(Icons.remove_circle_outline),
-          onPressed: goal <= AppConfig.waterGoalMinMl
+          onPressed: goal <= AppValues.waterGoalMinMl
               ? null
               : () async {
-                  await store.setWaterGoal(goal - AppConfig.waterGoalStepMl);
+                  await store.setWaterGoal(goal - AppValues.waterGoalStepMl);
                   onChanged();
                 },
         ),
@@ -47,10 +47,10 @@ class SettingsTab extends StatelessWidget {
                 textAlign: TextAlign.center, style: theme.textTheme.titleLarge)),
         IconButton(
           icon: const Icon(Icons.add_circle_outline),
-          onPressed: goal >= AppConfig.waterGoalMaxMl
+          onPressed: goal >= AppValues.waterGoalMaxMl
               ? null
               : () async {
-                  await store.setWaterGoal(goal + AppConfig.waterGoalStepMl);
+                  await store.setWaterGoal(goal + AppValues.waterGoalStepMl);
                   onChanged();
                 },
         ),

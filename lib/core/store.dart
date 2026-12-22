@@ -13,19 +13,19 @@ class Store {
       Store(await SharedPreferences.getInstance(), clock: clock);
 
   // Language
-  String get locale => _p.getString('locale') ?? AppConfig.defaultLocale;
+  String get locale => _p.getString('locale') ?? AppValues.defaultLocale;
   Future<void> setLocale(String v) => _p.setString('locale', v);
 
   // Plan choice (plan id or 'custom' with hours)
-  String get planId => _p.getString('plan') ?? AppConfig.defaultPlanId;
+  String get planId => _p.getString('plan') ?? AppValues.defaultPlanId;
   int get customHours => _p.getInt('custom_hours') ?? 14;
   Future<void> setPlan(String id) => _p.setString('plan', id);
   Future<void> setCustomHours(int h) => _p.setInt('custom_hours', h);
 
   int get targetHours {
     if (planId == 'custom') return customHours;
-    return AppConfig.plans
-        .firstWhere((p) => p.id == planId, orElse: () => AppConfig.plans.first)
+    return AppValues.plans
+        .firstWhere((p) => p.id == planId, orElse: () => AppValues.plans.first)
         .fastHours;
   }
 
@@ -65,7 +65,7 @@ class Store {
       ];
 
   // Water
-  int get waterGoal => _p.getInt('water_goal') ?? AppConfig.defaultWaterGoalMl;
+  int get waterGoal => _p.getInt('water_goal') ?? AppValues.defaultWaterGoalMl;
   Future<void> setWaterGoal(int ml) => _p.setInt('water_goal', ml);
   int waterOn(DateTime d) => _p.getInt('water_${dayKey(d)}') ?? 0;
   Future<void> addWater(int ml) async {
@@ -92,8 +92,8 @@ class Store {
         if (e.key != today) e,
       MapEntry(today, kg),
     ];
-    final keep = list.length > AppConfig.maxWeights
-        ? list.sublist(list.length - AppConfig.maxWeights)
+    final keep = list.length > AppValues.maxWeights
+        ? list.sublist(list.length - AppValues.maxWeights)
         : list;
     await _p.setStringList('weights', [for (final e in keep) '${e.key}|${e.value}']);
   }

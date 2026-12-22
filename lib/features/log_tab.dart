@@ -54,9 +54,9 @@ class _LogTabState extends State<LogTab> {
       const SizedBox(height: 8),
       FilledButton.tonalIcon(
         icon: const Icon(Icons.local_drink),
-        label: Text(s.f('water_add', {'ml': AppConfig.glassMl})),
+        label: Text(s.f('water_add', {'ml': AppValues.glassMl})),
         onPressed: () async {
-          await st.addWater(AppConfig.glassMl);
+          await st.addWater(AppValues.glassMl);
           widget.onChanged();
         },
       ),

@@ -19,12 +19,12 @@ class FastingTimerApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
           useMaterial3: true,
-          colorScheme: ColorScheme.fromSeed(seedColor: AppConfig.seed),
+          colorScheme: ColorScheme.fromSeed(seedColor: AppValues.seed),
         ),
         darkTheme: ThemeData(
           useMaterial3: true,
           colorScheme: ColorScheme.fromSeed(
-              seedColor: AppConfig.seed, brightness: Brightness.dark),
+              seedColor: AppValues.seed, brightness: Brightness.dark),
         ),
         home: HomePage(store: store),
       );

@@ -48,9 +48,9 @@ class TimerTab extends StatelessWidget {
         if (store.planId == 'custom')
           Slider(
             value: store.customHours.toDouble(),
-            min: AppConfig.customMinHours.toDouble(),
-            max: AppConfig.customMaxHours.toDouble(),
-            divisions: AppConfig.customMaxHours - AppConfig.customMinHours,
+            min: AppValues.customMinHours.toDouble(),
+            max: AppValues.customMaxHours.toDouble(),
+            divisions: AppValues.customMaxHours - AppValues.customMinHours,
             label: '${store.customHours}',
             onChanged: (v) async {
               await store.setCustomHours(v.round());

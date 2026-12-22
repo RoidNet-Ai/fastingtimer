@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 /// Single source for app-wide values (no hardcoded rules elsewhere).
-class AppConfig {
+class AppValues {
   static const packageName = 'com.roidnet.fastingtimer';
   static const seed = Color(0xFF14532D);
   static const defaultLocale = 'en';
