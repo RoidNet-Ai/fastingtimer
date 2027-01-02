@@ -21,6 +21,7 @@ class S {
 
   static const _en = {
     'app_name': 'Fasting Timer',
+    'press_back_again': 'Press back again to exit',
     'tagline': 'Simple intermittent fasting timer with plans, streaks, water and weight log',
     'tab_timer': 'Timer',
     'tab_log': 'Log',
@@ -92,6 +93,7 @@ class S {
 
   static const _ar = {
     'app_name': 'Fasting Timer',
+    'press_back_again': 'اضغط مرة ثانية للخروج',
     'tagline': 'مؤقت صيام متقطع بسيط مع خطط وسلاسل أيام وسجل ماء ووزن',
     'tab_timer': 'المؤقت',
     'tab_log': 'السجل',
