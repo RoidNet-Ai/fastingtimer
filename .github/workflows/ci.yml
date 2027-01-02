@@ -1,6 +1,9 @@
 name: CI (analyze, test)
 
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    branches: ['feat/**', 'fix/**']
 
 concurrency:
   group: ci-${{ github.ref }}
